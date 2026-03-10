@@ -9,6 +9,7 @@ import axios from 'axios';
 import { ToastContainer, toast, Bounce } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 import dayjs from "dayjs";
+import Pagination from '@mui/material/Pagination';
 
 
 
@@ -16,6 +17,8 @@ const App = () => {
 
   const [workers, setWorkers] = useState([]);
   const [editId, setEditId] = useState(null);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   const handleEdit = (worker) => {
 
@@ -35,13 +38,14 @@ const App = () => {
   useEffect(() => {
 
     const getWorker = async () => {
-      const res = await axios.get('http://localhost:6969/workerList')
-      setWorkers(res.data.data)
+      const res = await axios.get(`http://localhost:6969/workerList?page=${page}&limit=3`)
+      setWorkers(res.data.data.docs);
+      setTotalPages(res.data.data.totalPages)
     }
 
     getWorker()
 
-  }, [])
+  }, [page])
 
   const deleteWorker = async (id) => {
 
@@ -125,8 +129,9 @@ const App = () => {
         }
 
         const postRes = await axios.post('http://localhost:6969/workerList', value);
-        const getRes = await axios.get('http://localhost:6969/workerList')
-        setWorkers(getRes.data.data)
+        const getRes = await axios.get(`http://localhost:6969/workerList?page=${page}&limit=3`)
+        setWorkers(getRes.data.data.docs)
+        setTotalPages(getRes.data.data.totalPages)
 
         toast.success("Worker added")
 
@@ -296,6 +301,18 @@ const App = () => {
 
         </section>
 
+        <div className='flex justify-center my-10'>
+
+
+        <Pagination
+          count={totalPages}
+          page={page}
+          onChange={(e, value) => setPage(value)}
+          color="primary"
+          
+          />
+
+          </div>
       </div>
 
     </div>

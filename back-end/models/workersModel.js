@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const mongoosepaginate = require("mongoose-paginate-v2")
 
 const workersSchema = mongoose.Schema({
     name: {
@@ -25,6 +26,9 @@ const workersSchema = mongoose.Schema({
 }, {
     timestamps: true
 })
+
+
+workersSchema.plugin(mongoosepaginate);
 
 const workersModel = mongoose.model("workers", workersSchema);
 

@@ -40,7 +40,15 @@ const fetchSingleWorker = async (req, res) => {
 
     try {
 
-        const fetchWorker = await workersModel.find();
+        // const fetchWorker = await workersModel.find();
+
+        const page = parseInt(req.query.page) || 1
+        const limit = parseInt(req.query.limit) || 3
+
+        const fetchWorker = await workersModel.paginate({}, {
+            page: page,
+            limit: limit
+        })
 
         if (!fetchWorker) return res.status(400).json({
             sucess: false,
